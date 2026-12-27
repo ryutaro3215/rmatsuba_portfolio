@@ -3,8 +3,8 @@ title: "Claude APIで論文要約を自動化！Obsidian連携の研究支援ツ
 emoji: "🖥️"
 date: "2026-02-11"
 created_at: "2026-02-10T19:44:34.601Z"
-updated_at: "2026-02-11T07:28:53.077Z"
-draft: true
+updated_at: "2026-12-27T12:39:45.754Z"
+draft: false
 slug: "paper-sage-ai-summarizer-obsidian"
 tags: ["Claude API", "Obsidian", "Python", "研究ツール", "自動化"]
 ---

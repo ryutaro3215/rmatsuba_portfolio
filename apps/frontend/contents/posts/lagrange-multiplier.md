@@ -3,8 +3,8 @@ title: "ラグランジュの未定乗数定理"
 emoji: "🪄"
 date: "2026-05-26"
 created_at: "2026-05-26T04:00:43.096Z"
-updated_at: "2026-05-26T04:05:11.709Z"
-draft: false
+updated_at: "2026-12-27T12:39:45.740Z"
+draft: true
 slug: "lagrange-multiplier"
 tags: 
  - "mathematica"

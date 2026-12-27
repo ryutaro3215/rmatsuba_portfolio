@@ -1,0 +1,82 @@
+{
+  "apiFields": [
+    {
+      "fieldId": "title",
+      "name": "書名",
+      "kind": "text",
+      "description": "『』は付けない。サイトで自動的に付く。",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 100
+        }
+      },
+      "patternMatchValidation": null,
+      "initialValue": null,
+      "isUnique": false
+    },
+    {
+      "fieldId": "author",
+      "name": "著者",
+      "kind": "text",
+      "description": "複数いるときは「、」で区切る。",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 100
+        }
+      },
+      "patternMatchValidation": null,
+      "initialValue": null,
+      "isUnique": false
+    },
+    {
+      "fieldId": "summary",
+      "name": "一文でいうと、どんな本か",
+      "kind": "textArea",
+      "description": "読んでいない人に説明するつもりで、自分の言葉で一文にする。30字以上。",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 30,
+          "max": null
+        }
+      },
+      "patternMatchValidation": null,
+      "initialValue": null
+    },
+    {
+      "fieldId": "quote",
+      "name": "残った一節と、残った理由",
+      "kind": "textArea",
+      "description": "一節を書き写して（p.42）のようにページを添え、1行空けてから理由を書く。合わせて80字以上。",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 80,
+          "max": null
+        }
+      },
+      "patternMatchValidation": null,
+      "initialValue": null
+    },
+    {
+      "fieldId": "change",
+      "name": "読んで変わったこと",
+      "kind": "textArea",
+      "description": "考え方、研究、明日からの行動のうち、何がどう変わるか。80字以上。",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 80,
+          "max": null
+        }
+      },
+      "patternMatchValidation": null,
+      "initialValue": null
+    }
+  ],
+  "customFields": []
+}

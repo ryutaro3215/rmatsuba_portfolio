@@ -1,0 +1,17 @@
+name: 今週のアウトプット
+
+on:
+  schedule:
+    # 日曜 20:07（日本時間）。毎時0分は混み合って遅れやすいので外す
+    - cron: "7 11 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/check_weekly_output.mjs

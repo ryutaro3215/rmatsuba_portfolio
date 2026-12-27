@@ -3,8 +3,8 @@ title: "バイアス・バリアンストレードオフ"
 emoji: "⚖️"
 date: "2026-06-10"
 created_at: "2026-06-10T00:00:00.000Z"
-updated_at: "2026-06-10T14:30:53.142Z"
-draft: false
+updated_at: "2026-12-27T12:39:45.674Z"
+draft: true
 slug: "bias-variance-tradeoff"
 tags:
   - "machine-learning"

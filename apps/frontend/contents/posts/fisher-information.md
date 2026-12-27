@@ -3,8 +3,8 @@ title: "フィッシャー情報量"
 emoji: "🧷"
 date: "2026-05-26"
 created_at: "2026-05-26T04:01:48.508Z"
-updated_at: "2026-05-26T04:05:11.703Z"
-draft: false
+updated_at: "2026-12-27T12:39:45.727Z"
+draft: true
 slug: "fisher-information"
 tags: 
  - "mathematica"
