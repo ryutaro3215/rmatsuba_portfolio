@@ -1,10 +1,10 @@
-import type { Memo } from "@mysite/shared";
 import { useConfig } from "vike-react/useConfig";
 import { useData } from "vike-react/useData";
 import { MemoItem } from "../../../components/MemoItem";
+import type { QuotedMemo } from "../../../lib/quote";
 
 const MemoDetail = () => {
-  const memo = useData<Memo>();
+  const memo = useData<QuotedMemo>();
   const config = useConfig();
   if (!memo) return null;
 

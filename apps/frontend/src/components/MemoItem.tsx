@@ -1,9 +1,9 @@
-import type { Memo } from "@mysite/shared";
 import { formatDate } from "../lib/date";
+import type { QuotedMemo } from "../lib/quote";
 import { MemoText } from "./MemoText";
 import { Avatar } from "./Profile";
 
-export function MemoItem({ memo }: { memo: Memo }) {
+export function MemoItem({ memo }: { memo: QuotedMemo }) {
   return (
     <article className="memo">
       <Avatar size={40} />
@@ -16,7 +16,7 @@ export function MemoItem({ memo }: { memo: Memo }) {
             </time>
           </a>
         </p>
-        <MemoText body={memo.body} />
+        <MemoText body={memo.body} quotes={memo.quotes} />
       </div>
     </article>
   );

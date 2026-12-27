@@ -31,7 +31,15 @@ export const kinds: Record<Kind, KindConfig> = {
     label: "つぶやき",
     endpoint: "memos",
     path: "/memos",
-    fields: [{ id: "body", label: "本文", min: 1, multiline: true }],
+    fields: [
+      {
+        id: "body",
+        label: "本文",
+        hint: "X や note などの URL を貼ると、引用カードで表示します。",
+        min: 1,
+        multiline: true,
+      },
+    ],
   },
   book: {
     label: "本",
