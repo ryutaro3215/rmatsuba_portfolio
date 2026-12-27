@@ -1,9 +1,10 @@
 import { formatDate } from "../lib/date";
 import type { Quote } from "../lib/quote";
+import { XEmbed } from "./XEmbed";
 
 export function QuoteCard({ quote }: { quote: Quote }) {
   if (quote.kind === "x") {
-    return (
+    const card = (
       <a href={quote.url} className="quote">
         <span className="quote-text">
           <span className="meta">
@@ -22,6 +23,7 @@ export function QuoteCard({ quote }: { quote: Quote }) {
         </span>
       </a>
     );
+    return quote.hasMedia ? <XEmbed id={quote.id}>{card}</XEmbed> : card;
   }
   return (
     <a href={quote.url} className="quote">
