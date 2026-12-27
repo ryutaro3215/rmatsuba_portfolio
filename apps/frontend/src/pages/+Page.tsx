@@ -34,28 +34,6 @@ const Home = () => {
           <OutputStatus feed={feed} builtAt={builtAt} />
         </section>
 
-        {memos.length > 0 && (
-          <section aria-labelledby="memos">
-            <div className="home-heading">
-              <h2 id="memos">つぶやき</h2>
-            </div>
-            <div className="feed">
-              {memos.slice(0, memoLimit).map((memo) => (
-                <MemoItem key={memo.id} memo={memo} />
-              ))}
-            </div>
-            {memos.length > memoLimit && (
-              <button
-                type="button"
-                className="button"
-                onClick={() => setMemoLimit(memoLimit + MEMO_PAGE_SIZE)}
-              >
-                もっと見る
-              </button>
-            )}
-          </section>
-        )}
-
         {(Object.keys(categories) as Category[]).map((category) => {
           const inCategory = posts.filter((p) => p.category === category);
           return (
@@ -83,6 +61,25 @@ const Home = () => {
 
       <aside className="side">
         <OutputRecord feed={feed} builtAt={builtAt} />
+        {memos.length > 0 && (
+          <section className="side-section" aria-labelledby="memos">
+            <h2 id="memos">つぶやき</h2>
+            <div className="feed">
+              {memos.slice(0, memoLimit).map((memo) => (
+                <MemoItem key={memo.id} memo={memo} />
+              ))}
+            </div>
+            {memos.length > memoLimit && (
+              <button
+                type="button"
+                className="button"
+                onClick={() => setMemoLimit(memoLimit + MEMO_PAGE_SIZE)}
+              >
+                もっと見る
+              </button>
+            )}
+          </section>
+        )}
         <section className="side-section side-author">
           <Avatar size={64} />
           <div>
