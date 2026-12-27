@@ -41,7 +41,7 @@ Posts with `draft: true` are shown only in dev. Markdown is converted to a hast 
 
 ### Memos（つぶやき）
 
-Short posts live in the microCMS `memos` API (`body` only) and are fetched at build time via `getAllMemos()` in `src/lib/microcms.ts`. Setup steps: `docs/memos-setup.md`.
+Short posts live in the microCMS `memos` API (`body` only) and are fetched at build time via `getAllMemos()` in `src/lib/microcms.ts`. URLs in the body become quote cards: `getQuotedMemos()` in `src/lib/quote.ts` fetches X posts (oEmbed, no key) and other pages' OG tags during the build, and falls back to a plain link when that fails. Setup steps: `docs/memos-setup.md`.
 
 ### Book posts
 

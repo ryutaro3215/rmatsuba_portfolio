@@ -1,6 +1,7 @@
-import type { Memo, ParsedPost } from "@mysite/shared";
+import type { ParsedPost } from "@mysite/shared";
 import { type Category, toCategory } from "./category";
 import { toExcerpt } from "./markdown";
+import type { QuotedMemo } from "./quote";
 
 export type PostSummary = {
   slug: string;
@@ -12,7 +13,7 @@ export type PostSummary = {
 };
 
 export type FeedItem =
-  | ({ kind: "memo" } & Memo)
+  | ({ kind: "memo" } & QuotedMemo)
   | ({ kind: "post" } & PostSummary);
 
 export function toPostSummary({
@@ -30,7 +31,10 @@ export function toPostSummary({
 }
 
 /** つぶやきと記事を混ぜて新しい順に並べる */
-export function buildFeed(memos: Memo[], posts: PostSummary[]): FeedItem[] {
+export function buildFeed(
+  memos: QuotedMemo[],
+  posts: PostSummary[],
+): FeedItem[] {
   const items: FeedItem[] = [
     ...memos.map((memo) => ({ kind: "memo" as const, ...memo })),
     ...posts.map((post) => ({ kind: "post" as const, ...post })),
