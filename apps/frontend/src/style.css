@@ -441,6 +441,12 @@ a.month-day:hover {
 .quote:hover {
   border-color: var(--dot);
 }
+/* 高さは幅で決まるので、幅を抑えたうえで全体を縮める */
+.x-embed,
+.x-embed-loading {
+  max-width: 360px;
+  zoom: 0.75;
+}
 /* 幅を測れるよう、読み込み中も場所だけは残す */
 .x-embed-loading {
   height: 0;
@@ -492,6 +498,34 @@ a.month-day:hover {
     width: 88px;
     aspect-ratio: 1;
   }
+}
+/* 右欄は狭く、プロフィールも並ぶので、顔写真と名前を省いて本文に幅を使う */
+.side .feed > * {
+  padding: 14px 0;
+}
+.side .feed > :first-child {
+  padding-top: 0;
+}
+.side .memo {
+  display: block;
+}
+.side .memo .avatar,
+.side .memo .author-name {
+  display: none;
+}
+.side .quote {
+  flex-direction: column-reverse;
+  gap: 10px;
+  max-width: 360px;
+  padding: 12px;
+}
+.side .quote-title,
+.side .quote-post {
+  font-size: 14px;
+}
+.side .quote img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
 }
 .feed > .post-row {
   position: relative;
