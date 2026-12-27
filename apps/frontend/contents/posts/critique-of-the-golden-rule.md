@@ -3,10 +3,10 @@ title: "『自分がやられたら嫌なことはしない』という考え方
 emoji: "📊"
 date: "2026-02-09"
 created_at: "2026-02-09T03:36:18.074Z"
-updated_at: "2026-02-09T03:38:42.490Z"
-draft: true
+updated_at: "2026-12-27T12:39:45.703Z"
+draft: false
 slug: "critique-of-the-golden-rule"
-tags: []
+tags: ["essay"]
 ---
 
 ## 『自分がやられたら嫌なことはしない』という考え方が、どうしても理解できない理由

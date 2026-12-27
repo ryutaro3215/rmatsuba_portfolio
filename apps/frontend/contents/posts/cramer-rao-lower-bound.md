@@ -3,8 +3,8 @@ title: "クラメール・ラオの下限"
 emoji: "📎"
 date: "2026-05-26"
 created_at: "2026-05-26T04:01:24.547Z"
-updated_at: "2026-05-26T04:05:11.697Z"
-draft: false
+updated_at: "2026-12-27T12:39:45.697Z"
+draft: true
 slug: "cramer-rao-lower-bound"
 tags: 
  - "mathematica"

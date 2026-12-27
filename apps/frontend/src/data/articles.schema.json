@@ -1,0 +1,64 @@
+{
+  "apiFields": [
+    {
+      "fieldId": "title",
+      "name": "題名",
+      "kind": "text",
+      "description": "",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 100
+        }
+      },
+      "patternMatchValidation": null,
+      "initialValue": null,
+      "isUnique": false
+    },
+    {
+      "fieldId": "tags",
+      "name": "タグ",
+      "kind": "text",
+      "description": "「,」で区切る。research を入れると研究、essay を入れると考えごと、どちらもなければ勉強に並ぶ。",
+      "required": false,
+      "textSizeLimitValidation": null,
+      "patternMatchValidation": null,
+      "initialValue": null,
+      "isUnique": false
+    },
+    {
+      "fieldId": "body",
+      "name": "本文",
+      "kind": "textArea",
+      "description": "マークダウンで書く。数式は LaTeX で、文中は $…$、独立した行は $$…$$ で囲む。",
+      "required": true,
+      "textSizeLimitValidation": null,
+      "patternMatchValidation": null,
+      "initialValue": null
+    },
+    {
+      "fieldId": "slug",
+      "name": "URL",
+      "kind": "text",
+      "description": "ふだんは空のまま。取り込んだ記事の元の URL が入る。半角の英数字と - _ だけ。",
+      "required": false,
+      "textSizeLimitValidation": null,
+      "patternMatchValidation": null,
+      "initialValue": null,
+      "isUnique": true
+    },
+    {
+      "fieldId": "date",
+      "name": "元の日付",
+      "kind": "text",
+      "description": "ふだんは空のまま。取り込んだ記事の元の日付が入る。空なら公開した日になる。",
+      "required": false,
+      "textSizeLimitValidation": null,
+      "patternMatchValidation": null,
+      "initialValue": null,
+      "isUnique": false
+    }
+  ],
+  "customFields": []
+}

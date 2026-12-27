@@ -3,8 +3,8 @@ title: "k-最近傍法"
 emoji: "🔍"
 date: "2026-06-10"
 created_at: "2026-06-10T00:00:00.000Z"
-updated_at: "2026-06-10T14:30:53.174Z"
-draft: false
+updated_at: "2026-12-27T12:39:45.733Z"
+draft: true
 slug: "k-nearest-neighbors"
 tags:
   - "machine-learning"

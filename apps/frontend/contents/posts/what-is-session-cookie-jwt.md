@@ -3,10 +3,10 @@ title: "Session, Cookie, JWTって何？"
 emoji: "🪟"
 date: "2026-01-29"
 created_at: "2026-01-29T11:35:03.629Z"
-updated_at: "2026-01-31T09:58:38.547Z"
-draft: true
+updated_at: "2026-12-27T12:39:45.779Z"
+draft: false
 slug: "what-is-session-cookie-jwt"
-tags: []
+tags: ["web"]
 ---
 
 ## Session, Cookie, JWTって何？

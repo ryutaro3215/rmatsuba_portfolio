@@ -1,5 +1,7 @@
-import type { Book, Bookstore } from "@mysite/shared";
+import type { Bookstore, Memo } from "@mysite/shared";
 import { createClient } from "microcms-js-sdk";
+import type { MicroCMSArticle } from "./article";
+import type { MicroCMSBookNote } from "./bookNote";
 
 function getClient() {
   return createClient({
@@ -7,62 +9,6 @@ function getClient() {
     apiKey: import.meta.env.VITE_MICROCMS_API_KEY ?? "",
   });
 }
-
-type MicroCMSBook = {
-  id: string;
-  title: string;
-  author: string;
-  cover?: { url: string };
-  genre?: string[]; // セレクトフィールドは配列で返る
-  tag?: string; // テキストフィールド（セミコロン区切り文字列）
-  status?: string[]; // セレクトフィールドは配列で返る
-  rating?: string[]; // セレクトフィールドは配列で返る
-  url?: string;
-  isFavorable?: boolean;
-};
-
-function normalizeBook(raw: MicroCMSBook): Book {
-  return {
-    id: raw.id,
-    title: raw.title,
-    author: raw.author,
-    cover: raw.cover?.url ?? "/fallback-cover.png",
-    genre: (raw.genre?.[0] ?? "") as Book["genre"],
-    tags: raw.tag ? raw.tag.split(";").filter(Boolean) : undefined,
-    status: (raw.status?.[0] ?? "unread") as Book["status"],
-    rating: raw.rating?.[0] ? Number(raw.rating[0]) : 0,
-    url: raw.url ?? undefined,
-    isFavorite: raw.isFavorable ?? false,
-  };
-}
-
-export async function getAllBooks(): Promise<Book[]> {
-  const limit = 100;
-  let offset = 0;
-  const allContents: MicroCMSBook[] = [];
-
-  while (true) {
-    const res = await getClient().getList<MicroCMSBook>({
-      endpoint: "books",
-      queries: { limit, offset },
-    });
-    allContents.push(...res.contents);
-    if (offset + limit >= res.totalCount) break;
-    offset += limit;
-  }
-
-  return allContents.map(normalizeBook);
-}
-
-export async function getBookById(id: string): Promise<Book> {
-  const raw = await getClient().getListDetail<MicroCMSBook>({
-    endpoint: "books",
-    contentId: id,
-  });
-  return normalizeBook(raw);
-}
-
-// --- Bookstores ---
 
 type MicroCMSBookstore = {
   id: string;
@@ -93,21 +39,9 @@ function normalizeBookstore(raw: MicroCMSBookstore): Bookstore {
 }
 
 export async function getAllBookstores(): Promise<Bookstore[]> {
-  const limit = 100;
-  let offset = 0;
-  const allContents: MicroCMSBookstore[] = [];
-
-  while (true) {
-    const res = await getClient().getList<MicroCMSBookstore>({
-      endpoint: "bookstores",
-      queries: { limit, offset },
-    });
-    allContents.push(...res.contents);
-    if (offset + limit >= res.totalCount) break;
-    offset += limit;
-  }
-
-  return allContents.map(normalizeBookstore);
+  return (await fetchAll<MicroCMSBookstore>("bookstores")).map(
+    normalizeBookstore,
+  );
 }
 
 export async function getBookstoreById(id: string): Promise<Bookstore> {
@@ -117,3 +51,78 @@ export async function getBookstoreById(id: string): Promise<Bookstore> {
   });
   return normalizeBookstore(raw);
 }
+
+// --- Memos（つぶやき） ---
+
+type MicroCMSMemo = {
+  id: string;
+  body: string;
+  publishedAt?: string;
+  createdAt: string;
+};
+
+function normalizeMemo(raw: MicroCMSMemo): Memo {
+  return {
+    id: raw.id,
+    body: raw.body,
+    publishedAt: raw.publishedAt ?? raw.createdAt,
+  };
+}
+
+/** API の全件を取る */
+async function fetchAll<T>(endpoint: string): Promise<T[]> {
+  const limit = 100;
+  let offset = 0;
+  const allContents: T[] = [];
+
+  while (true) {
+    let res: { contents: T[]; totalCount: number };
+    try {
+      res = await getClient().getList<T>({
+        endpoint,
+        queries: { limit, offset, orders: "-publishedAt" },
+      });
+    } catch (e) {
+      // API がない間だけ空として扱う。それ以外の失敗は、書いたものが
+      // 消えたまま公開されないようにビルドごと止める。
+      if (e instanceof Error && /status: 404/.test(e.message)) {
+        console.warn(
+          `microCMS に ${endpoint} API がないため、0件として扱います。`,
+        );
+        return [];
+      }
+      throw e;
+    }
+    allContents.push(...res.contents);
+    if (offset + limit >= res.totalCount) break;
+    offset += limit;
+  }
+
+  return allContents;
+}
+
+/** 複数のページから呼ばれるので、ビルド中は取得結果を使い回す */
+export function cachedInBuild<T>(load: () => Promise<T>): () => Promise<T> {
+  let cache: Promise<T> | undefined;
+  return () => {
+    if (!import.meta.env.PROD) return load();
+    cache ??= load();
+    return cache;
+  };
+}
+
+export const getAllMemos = cachedInBuild(async () =>
+  (await fetchAll<MicroCMSMemo>("memos")).map(normalizeMemo),
+);
+
+// --- Articles（長い記事） ---
+
+export const getAllArticles = cachedInBuild(() =>
+  fetchAll<MicroCMSArticle>("articles"),
+);
+
+// --- Book notes（本の記事） ---
+
+export const getAllBookNotes = cachedInBuild(() =>
+  fetchAll<MicroCMSBookNote>("book-notes"),
+);

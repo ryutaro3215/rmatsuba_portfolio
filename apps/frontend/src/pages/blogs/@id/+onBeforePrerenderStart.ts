@@ -1,6 +1,6 @@
-import { importBlogData } from "../../../app/importBlogData";
+import { getAllPosts } from "../../../lib/posts";
 
-export function onBeforePrerenderStart() {
-  const posts = importBlogData();
+export async function onBeforePrerenderStart() {
+  const posts = await getAllPosts();
   return posts.map((post) => `/blogs/${post.frontMatter.slug}`);
 }

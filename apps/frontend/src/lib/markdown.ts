@@ -19,3 +19,16 @@ export function toDescription(body: string, maxLen = 160): string {
   const text = stripMarkdown(body);
   return text.length > maxLen ? `${text.slice(0, maxLen).trimEnd()}…` : text;
 }
+
+/** 一覧に出す書き出し。見出し・箇条書き・数式や、「：」で終わる前置き、「」だけの段落を除いた最初の段落を使う */
+export function toExcerpt(body: string, maxLen = 90): string {
+  const paragraph = body
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .find(
+      (block) =>
+        block &&
+        !/^[#>|`\-*\d]|\$|\\[[(]|\\begin|\[\[|[：:]$|^「[^」]*」$/.test(block),
+    );
+  return paragraph ? toDescription(paragraph, maxLen) : "";
+}

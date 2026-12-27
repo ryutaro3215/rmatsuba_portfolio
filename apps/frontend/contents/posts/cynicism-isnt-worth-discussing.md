@@ -3,10 +3,10 @@ title: "「冷笑」をわざわざ議論の的にする必要すらない、シ
 emoji: "🧴"
 date: "2026-02-27"
 created_at: "2026-02-27T14:10:32.433Z"
-updated_at: "2026-02-27T14:19:27.924Z"
-draft: true
+updated_at: "2026-12-27T12:39:45.714Z"
+draft: false
 slug: "cynicism-isnt-worth-discussing"
-tags: []
+tags: ["essay"]
 ---
 
 ## 「冷笑」をわざわざ議論の的にする必要すらない、シンプルな理由。

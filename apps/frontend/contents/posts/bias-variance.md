@@ -3,8 +3,8 @@ title: "バイアスと分散"
 emoji: "🧿"
 date: "2026-05-26"
 created_at: "2026-05-26T03:59:24.087Z"
-updated_at: "2026-05-26T04:05:11.687Z"
-draft: false
+updated_at: "2026-12-27T12:39:45.684Z"
+draft: true
 slug: "bias-variance"
 tags: 
  - "mathematica"

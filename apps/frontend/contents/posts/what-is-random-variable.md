@@ -3,10 +3,10 @@ title: "確率変数って何？"
 emoji: "🧿"
 date: "2026-02-09"
 created_at: "2026-02-09T03:58:58.025Z"
-updated_at: "2026-02-10T19:54:09.528Z"
+updated_at: "2026-12-27T12:39:45.773Z"
 draft: true
 slug: "what-is-random-variable"
-tags: []
+tags: ["statistic"]
 ---
 
 ## 確率変数って何？

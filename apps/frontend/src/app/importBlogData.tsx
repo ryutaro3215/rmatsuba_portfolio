@@ -49,6 +49,8 @@ export const importBlogData = (): ParsedPost[] => {
       const { yamlText, body } = extractFrontMatter(raw);
       const data = parseYaml(yamlText);
       const fm = FrontMatterSchema.parse(data);
+      // 下書きは開発環境でだけ表示する
+      if (fm.draft && !import.meta.env.DEV) continue;
       posts.push({
         filePath: path,
         frontMatter: fm,
@@ -64,5 +66,7 @@ export const importBlogData = (): ParsedPost[] => {
     const detail = errors.map((e) => `- ${e.file}: ${e.message}`).join("\n");
     throw new Error(`Errors occurred while importing blog data:\n${detail}`);
   }
-  return posts;
+  return posts.sort((a, b) =>
+    b.frontMatter.created_at.localeCompare(a.frontMatter.created_at),
+  );
 };

@@ -3,8 +3,8 @@ title: "スコア関数"
 emoji: "📒"
 date: "2026-05-26"
 created_at: "2026-05-26T04:00:24.689Z"
-updated_at: "2026-05-26T04:05:11.716Z"
-draft: false
+updated_at: "2026-12-27T12:39:45.760Z"
+draft: true
 slug: "score-function"
 tags: 
  - "mathematica"
