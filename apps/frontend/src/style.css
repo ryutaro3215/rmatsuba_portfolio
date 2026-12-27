@@ -441,6 +441,16 @@ a.month-day:hover {
 .quote:hover {
   border-color: var(--dot);
 }
+/* 幅を測れるよう、読み込み中も場所だけは残す */
+.x-embed-loading {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+/* 埋め込みの角に白い地が出るのを防ぐ */
+.x-embed iframe {
+  color-scheme: normal;
+}
 .quote-text {
   display: grid;
   gap: 4px;
@@ -801,60 +811,6 @@ a.month-day:hover {
   }
   .article-title {
     font-size: 24px;
-  }
-  .quote {
-    display: flex;
-    gap: 16px;
-    justify-content: space-between;
-    margin-top: 10px;
-    padding: 14px 16px;
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-  }
-  .quote:hover {
-    border-color: var(--dot);
-  }
-  .quote-text {
-    display: grid;
-    gap: 4px;
-    min-width: 0;
-    line-height: 1.7;
-  }
-  .quote b {
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .quote-title {
-    font-size: 15px;
-  }
-  .quote-post {
-    font-size: 15px;
-    white-space: pre-wrap;
-  }
-  .quote-post,
-  .quote-title,
-  .quote-description {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-  .quote-post {
-    -webkit-line-clamp: 8;
-  }
-  .quote img {
-    flex: none;
-    align-self: center;
-    width: 128px;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: 6px;
-  }
-  @media (max-width: 560px) {
-    .quote img {
-      width: 88px;
-      aspect-ratio: 1;
-    }
   }
   .feed > .post-row {
     grid-template-columns: minmax(0, 1fr);

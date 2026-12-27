@@ -6,6 +6,7 @@ import { URL_PATTERN } from "./url";
 export type Quote =
   | {
       kind: "x";
+      id: string;
       url: string;
       author: string;
       handle: string;
@@ -83,6 +84,7 @@ export function parseXPost(
   const media = /\s*pic\.(?:twitter|x)\.com\/\w+\s*$/;
   return {
     kind: "x",
+    id,
     url,
     author: author_name,
     handle: url.match(/\.com\/(\w+)\/status/)?.[1] ?? "",
