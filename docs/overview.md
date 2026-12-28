@@ -33,7 +33,7 @@
 
 | ジャンル | 条件 |
 |---|---|
-| 本 | `book` タグがある。本の記事には自動で付く |
+| 本 | `book` タグがある。本の記事には自動で付き、記事でもジャンルで「本」を選ぶと付く |
 | 研究 | `research` か `研究ツール` タグがある |
 | 考えごと | `essay` タグがある。トップページでは「その他」と表示する |
 | 勉強 | どれにも当たらない |
@@ -68,7 +68,7 @@
 
 ### 投稿画面
 
-- つぶやき、本、記事を切り替えて書く。書きかけはその端末のブラウザに残る
+- つぶやき、本、記事を切り替えて書く。「下書きを保存」で何本でも残せ、別の端末でも続きを書ける。保存しなくても、その端末には書きかけが残る
 - 本は最低文字数に届くまで公開できない
 - 記事には書式のボタンとキー操作、画像の挿入、仕上がりの確認がある
 - 公開したあとの修正と削除は microCMS の管理画面で行う
@@ -113,6 +113,7 @@ GitHub の main ─────────────────────�
 |---|---|
 | 画面 | React 19、Vike（全ページを事前に HTML 化）、Tailwind CSS v4 |
 | 投稿の保存 | microCMS |
+| 下書きの保存 | Cloudflare D1 |
 | 配信と投稿の受け口 | Cloudflare Pages、Pages Functions |
 | ログイン | Cloudflare Access |
 | 検査と通知 | GitHub Actions、Biome、TypeScript |
@@ -144,6 +145,6 @@ GitHub の main ─────────────────────�
 |---|---|
 | [memos-setup.md](memos-setup.md) | つぶやき、公開時の作り直し、締め切りの通知 |
 | [book-notes-setup.md](book-notes-setup.md) | 本の記事と3つの問い |
-| [write-setup.md](write-setup.md) | 投稿画面、ログイン、画像、取り込みと書き出し |
+| [write-setup.md](write-setup.md) | 投稿画面、ログイン、下書き、画像、取り込みと書き出し |
 
 以前の設計の記録として [design/bookstores.md](design/bookstores.md) と `apps/frontend/design_handoff/` が残っている。今のサイトとは合っていない。

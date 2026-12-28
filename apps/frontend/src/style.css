@@ -707,9 +707,13 @@ a.month-day:hover {
 }
 .write-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 .write-actions .button {
+  flex: 1 1 auto;
+  width: auto;
+  white-space: nowrap;
   margin-top: 8px;
 }
 .button-main {
@@ -728,6 +732,54 @@ a.month-day:hover {
   display: block;
   min-height: 1.8em;
   margin: 16px 0 0;
+}
+.drafts {
+  position: relative;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+.drafts summary {
+  width: fit-content;
+  font-weight: 600;
+  cursor: pointer;
+}
+.drafts > .link {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.drafts ul {
+  margin-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.drafts li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.drafts li > .link {
+  flex-shrink: 0;
+  padding: 10px 0;
+}
+.draft-open {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  text-align: left;
+}
+.draft-open:hover:enabled .draft-title {
+  text-decoration: underline;
+}
+.draft-open:disabled {
+  cursor: default;
+}
+.draft-title {
+  display: block;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .write-preview {
   margin-top: 40px;

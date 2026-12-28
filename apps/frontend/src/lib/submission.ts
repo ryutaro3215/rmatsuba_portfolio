@@ -79,6 +79,7 @@ export const isKind = (value: unknown): value is Kind =>
 export const genres = [
   { value: "study", label: "勉強" },
   { value: "research", label: "研究" },
+  { value: "book", label: "本" },
   { value: "essay", label: "考えごと" },
 ];
 
