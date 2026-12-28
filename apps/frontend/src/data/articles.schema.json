@@ -20,7 +20,7 @@
       "fieldId": "tags",
       "name": "タグ",
       "kind": "text",
-      "description": "「,」で区切る。research を入れると研究、essay を入れると考えごと、どちらもなければ勉強に並ぶ。",
+      "description": "「,」で区切る。research を入れると研究、book を入れると本、essay を入れると考えごと、どれもなければ勉強に並ぶ。",
       "required": false,
       "textSizeLimitValidation": null,
       "patternMatchValidation": null,
