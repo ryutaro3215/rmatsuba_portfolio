@@ -9,3 +9,14 @@ const formatter = new Intl.DateTimeFormat("ja-JP", {
 export function formatDate(iso: string): string {
   return formatter.format(new Date(iso));
 }
+
+const timeFormatter = new Intl.DateTimeFormat("ja-JP", {
+  timeZone: "Asia/Tokyo",
+  month: "long",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+});
+
+export const formatDateTime = (iso: string) =>
+  timeFormatter.format(new Date(iso));

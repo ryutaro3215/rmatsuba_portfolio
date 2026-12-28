@@ -131,7 +131,7 @@ export async function submitPost(
   return reply(201, { id });
 }
 
-function isValues(value: unknown): value is Values {
+export function isValues(value: unknown): value is Values {
   return (
     typeof value === "object" &&
     value !== null &&
