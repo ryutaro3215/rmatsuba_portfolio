@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal portfolio/blog site (rmatsuba_portfolio). Turborepo monorepo with pnpm workspaces.
+Personal blog (rmatsuba-blog, https://rmatsuba.com) built to keep its author publishing at least once a week. Turborepo monorepo with pnpm workspaces. Purpose, pages and features are described in `docs/overview.md`; update it when any of them change.
 
 ## Monorepo Structure
 
