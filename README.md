@@ -1,31 +1,50 @@
-# rmatsuba_portfolio
+# rmatsuba-blog
 
-Personal portfolio and blog site.
+<https://rmatsuba.com> のソースコード。週に1つ書くことを約束にした、松葉隆太郎のブログ。
 
-## Tech Stack
+目的、ページ構成、機能、仕組みは [docs/overview.md](docs/overview.md) にまとめている。
 
-### Monorepo
+## 手元で動かす
 
-- **Turborepo** + **pnpm** workspaces
+Node.js 22 と pnpm が要る。コミット時の処理と `make newpost` には Bun も使う。
 
-### Frontend (`apps/frontend`)
+1. `apps/frontend/.env.local` を作り、microCMS の値を書く。このファイルは Git に入らない
 
-- **React 19** with **React Compiler**
-- **Vite 7** (build & dev server)
-- **TypeScript 5.9**
-- **React Router v7** (client-side routing)
-- **Tailwind CSS v4** + `@tailwindcss/typography`
+   ```text
+   VITE_MICROCMS_SERVICE_DOMAIN=サービスID
+   VITE_MICROCMS_API_KEY=読み取り専用のAPIキー
+   ```
 
-### Markdown Blog
+2. 準備して起動する
 
-- **react-markdown** + **remark-gfm** + **remark-math** + **rehype-katex**
-- Posts are markdown files with YAML front matter, loaded at build time via `import.meta.glob`
+   ```bash
+   pnpm install
+   make typebuild
+   pnpm dev
+   ```
 
-### Shared Package (`packages/shared`)
+投稿の受け口（`functions/`）は手元では動かない。`/write` は開けるが、公開はできない。
 
-- **Zod** schemas and inferred TypeScript types
+## コマンド
 
-### Tooling
+| コマンド | 内容 |
+|---|---|
+| `pnpm dev` | 開発サーバーを起動する |
+| `pnpm build` | サイトを `apps/frontend/dist/client` に書き出す |
+| `pnpm check` | 書式と書き方を検査する。`pnpm check:fix` で直す |
+| `pnpm typecheck` | 型を検査する |
+| `make typebuild` | `packages/shared` を変えたあとに作り直す |
+| `make newpost` | 記事のファイルを下書きで作る |
 
-- **Biome** (linting & formatting)
-- **Husky** (pre-commit hooks)
+コミットすると、書式と型の検査が動き、変更した記事の更新日が書き換わる。
+
+## 公開
+
+`main` に入ると Cloudflare Pages が自動で公開する。microCMS で公開したときも同じ。
+
+## ドキュメント
+
+- [全体像](docs/overview.md)
+- [つぶやきの設定](docs/memos-setup.md)
+- [本の記事の設定](docs/book-notes-setup.md)
+- [投稿画面の設定](docs/write-setup.md)

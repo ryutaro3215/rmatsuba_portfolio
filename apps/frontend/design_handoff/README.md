@@ -1,5 +1,7 @@
 # Handoff: rmatsuba_portfolio — Full Redesign
 
+> 以前のデザインの記録。今のサイトとは合っていない。現在の構成は [docs/overview.md](../../../docs/overview.md) を参照。
+
 ## Overview
 Ryutaro Matsuba のポートフォリオサイト全面リデザイン。現在 **Vike (vite-plugin-ssr) + React + Tailwind CSS** で構築されているサイトを、同フレームワーク・同ファイル構造のまま維持しつつ、デザインシステムを以下の方向性に刷新する。
 

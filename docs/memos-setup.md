@@ -32,7 +32,7 @@
    - Delete published content in the editor
    - Delete published content via API
 
-URL が漏れたときは、Cloudflare でフックを削除して作り直し、Webhook の URL を `memos` と `book-notes` の両方で差し替える。
+URL が漏れたときは、Cloudflare でフックを削除して作り直し、Webhook の URL を `memos`、`book-notes`、`articles` のすべてで差し替える。
 
 Cloudflare 側のビルド設定は次のとおり。
 
@@ -41,9 +41,11 @@ Cloudflare 側のビルド設定は次のとおり。
 | Build command | `pnpm run build` |
 | Build output | `apps/frontend/dist/client` |
 | Production branch | `main` |
-| 環境変数 | `VITE_MICROCMS_SERVICE_DOMAIN`、`VITE_MICROCMS_API_KEY` |
+| 環境変数 | `VITE_MICROCMS_SERVICE_DOMAIN`、`VITE_MICROCMS_API_KEY`（Production と Preview の両方） |
 
-API キーを替えるときは、Cloudflare のほかに `apps/frontend/.env.local` と GitHub Actions の Secrets も直す。
+投稿画面を使うときは、[write-setup.md](write-setup.md) の手順 4 の3つも要る。
+
+API キーを替えるときは、Cloudflare の Production と Preview のほかに `apps/frontend/.env.local` と GitHub Actions の Secrets も直す。
 
 ## 3. スマホから書く
 

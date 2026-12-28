@@ -1,5 +1,7 @@
 # rmatsuba_portfolio — Implementation Guide for Claude Code
 
+> 以前のデザインの記録。今のサイトとは合っていない。現在の構成は [docs/overview.md](../../../docs/overview.md) を参照。
+
 ## ゴール
 
 既存の **Vike (vite-plugin-ssr) + React + TypeScript + Tailwind CSS** ポートフォリオサイトを、`design_handoff/` フォルダ内の HTML プロトタイプが示すデザインに全面リデザインする。
