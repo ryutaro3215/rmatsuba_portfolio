@@ -446,8 +446,6 @@ a.month-day:hover {
 .x-embed,
 .x-embed-loading {
   max-width: 270px;
-  /* X は 250px より狭くならないので、小さい画面では足りない分だけ左へ寄せる */
-  margin-left: min(0px, 100% - 250px);
 }
 /* 幅を測れるよう、読み込み中も場所だけは残す */
 .x-embed-loading {
@@ -528,6 +526,26 @@ a.month-day:hover {
 .side .quote img {
   width: 100%;
   aspect-ratio: 16 / 9;
+}
+/* スマホでは引用を画面の幅いっぱいに広げる。左右の余白はページのものだけにする */
+@media (max-width: 560px) {
+  .quote,
+  .x-embed,
+  .x-embed-loading {
+    max-width: none;
+    /* 顔写真（40px）と間（14px）の分だけ左へ広げる */
+    margin-left: -54px;
+  }
+  /* 本文がなく、すぐ引用が続くときも、顔写真に重ねない */
+  .article .memo-head:has(+ :not(.memo-body)) {
+    min-height: 40px;
+  }
+  .side .quote,
+  .side .x-embed,
+  .side .x-embed-loading {
+    max-width: none;
+    margin-left: 0;
+  }
 }
 .feed > .post-row {
   position: relative;
