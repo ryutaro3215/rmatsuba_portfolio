@@ -441,11 +441,13 @@ a.month-day:hover {
 .quote:hover {
   border-color: var(--dot);
 }
-/* 高さは幅で決まるので、幅を抑えたうえで全体を縮める */
+/* 高さは幅で決まるので、幅を抑えて小さくする。zoom で縮めると、Safari では
+   埋め込みの中身に二重に掛かって、右と下に白い余白が出る */
 .x-embed,
 .x-embed-loading {
-  max-width: 360px;
-  zoom: 0.75;
+  max-width: 270px;
+  /* X は 250px より狭くならないので、小さい画面では足りない分だけ左へ寄せる */
+  margin-left: min(0px, 100% - 250px);
 }
 /* 幅を測れるよう、読み込み中も場所だけは残す */
 .x-embed-loading {
