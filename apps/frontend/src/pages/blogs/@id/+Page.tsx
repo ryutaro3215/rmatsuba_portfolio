@@ -5,6 +5,7 @@ import { useConfig } from "vike-react/useConfig";
 import { useData } from "vike-react/useData";
 import { PostList } from "../../../components/PostList";
 import { AuthorCard, Avatar } from "../../../components/Profile";
+import { XPostLink } from "../../../components/XPost";
 import { toTagLabel } from "../../../lib/archive";
 import { formatDate } from "../../../lib/date";
 import type { BlogDetailData } from "./+data";
@@ -46,6 +47,7 @@ const BlogDetail = () => {
             </a>
           ))}
         </p>
+        <XPostLink title={fm.title} path={`/blogs/${fm.slug}`} />
         <AuthorCard />
       </article>
 
