@@ -34,6 +34,9 @@ function quoteFirstParagraph(text: string): string {
   return [quote.replace(/^/gm, "> "), ...reason].join("\n\n");
 }
 
+export const toBookTitle = (title: string, author: string) =>
+  `『${title}』（${author}）を読んで`;
+
 /** 必須項目がすべて埋まっていれば記事にする。足りなければ null */
 export function toBookPost(raw: MicroCMSBookNote): ParsedPost | null {
   const missing = bookFields.filter(
@@ -61,7 +64,7 @@ export function toBookPost(raw: MicroCMSBookNote): ParsedPost | null {
   return {
     filePath: `microcms:book-notes/${raw.id}`,
     frontMatter: {
-      title: `『${read(raw, "title")}』（${read(raw, "author")}）を読んで`,
+      title: toBookTitle(read(raw, "title"), read(raw, "author")),
       date: publishedAt,
       created_at: publishedAt,
       updated_at: raw.revisedAt ?? publishedAt,

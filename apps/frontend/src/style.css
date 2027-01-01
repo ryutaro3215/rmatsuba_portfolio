@@ -221,6 +221,13 @@ a.author-name:hover {
 .button:hover {
   background: var(--soft);
 }
+.x-post {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 16px;
+}
 .chips {
   display: flex;
   flex-wrap: wrap;

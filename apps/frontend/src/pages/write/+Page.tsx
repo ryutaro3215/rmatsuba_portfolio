@@ -5,7 +5,9 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { useData } from "vike-react/useData";
 import { DraftList } from "../../components/DraftList";
 import { MarkdownEditor } from "../../components/MarkdownEditor";
+import { XPostWhenLive } from "../../components/XPost";
 import { splitTags } from "../../lib/article";
+import { toBookTitle } from "../../lib/bookNote";
 import {
   type DraftRef,
   type DraftSummary,
@@ -51,6 +53,13 @@ function writeStorage(key: string, value: object) {
   } catch {
     // 保存できない設定のブラウザでも、書いて送ることはできる
   }
+}
+
+/** X に投稿するときの題名。つぶやきは投稿の対象にしない */
+function toPostTitle(kind: Kind, values: Values): string {
+  const title = values.title?.trim() ?? "";
+  if (kind === "memo") return "";
+  return kind === "book" ? toBookTitle(title, values.author.trim()) : title;
 }
 
 const isSame = (a: Values, b: Values) =>
@@ -168,6 +177,7 @@ const Write = () => {
   const [drafts, setDrafts] = useState(emptyDrafts);
   const [problems, setProblems] = useState<Values>({});
   const [result, setResult] = useState<Result>({ state: "idle" });
+  const [publishedTitle, setPublishedTitle] = useState("");
   const [preview, setPreview] = useState<Root | null>(null);
 
   const [opened, setOpened] = useState<Opened>({});
@@ -297,6 +307,7 @@ const Write = () => {
     setResult({ state: "sending" });
     const sent = await sendPost(kind, values);
     if (sent.state === "done") {
+      setPublishedTitle(toPostTitle(kind, values));
       keep(kind, emptyDrafts[kind]);
       setPreview(null);
       const draft = opened[kind];
@@ -403,6 +414,9 @@ const Write = () => {
         )}
         {result.state === "error" && result.message}
       </output>
+      {result.state === "done" && publishedTitle && (
+        <XPostWhenLive title={publishedTitle} path={result.href} />
+      )}
       {preview && (
         <section aria-label="仕上がり" className="write-preview">
           <h2 className="article-title">{values.title}</h2>
